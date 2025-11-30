@@ -1,0 +1,6 @@
+# Add your Python dependencies here
+flask
+numpy
+pandas
+scikit-learn
+keras

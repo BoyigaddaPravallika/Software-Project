@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenSphere | Create account</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Create your AgriPro account — a modern platform for smart agriculture and farm analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1b12;
+      --card:#0f2518cc;
+      --card-2:#0f2518;
+      --brand:#22c55e;
+      --brand-600:#16a34a;
+      --brand-700:#15803d;
+      --accent:#a3e635;
+      --text:#eaf5ee;
+      --muted:#badec6;
+      --danger:#ef4444;
+      --focus: 0 0 0 4px #22c55e66, 0 0 0 8px #22c55e22;
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(0,0,0,.35), 0 6px 24px rgba(0,0,0,.25);
+      --shadow-soft: 0 2px 10px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, #134e4a 0%, transparent 55%),
+        radial-gradient(900px 500px at 85% 90%, #166534 0%, transparent 50%),
+        linear-gradient(180deg, #07100a, var(--bg));
+      overflow:hidden;
+    }
+
+    .pattern{
+      position:fixed; inset:0; pointer-events:none; opacity:.25; mix-blend:overlay;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%2322c55e"/><stop offset="100%" stop-color="%23a3e635"/></linearGradient></defs><g fill="none" stroke="url(%23g)" stroke-opacity="0.5"><path d="M0 240c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/><path d="M0 280c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/><path d="M0 200c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/></g><g fill="url(%23g)" fill-opacity="0.15"><circle cx="60" cy="70" r="2"/><circle cx="120" cy="220" r="2"/><circle cx="260" cy="140" r="2"/></g></svg>');
+      background-size:480px 480px; filter:saturate(1.1) contrast(1.1);
+    }
+
+    .wrap{position:relative; height:100%; display:grid; grid-template-columns: 1.1fr .9fr;}
+    @media (max-width: 960px){ .wrap{grid-template-columns:1fr;} }
+
+    /* Left branding */
+    .hero{position:relative; padding:clamp(24px,6vw,56px); display:flex; flex-direction:column; justify-content:space-between; min-height:100%}
+    .logo{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px}
+    .logo-mark{width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:conic-gradient(from 160deg, #22c55e, #a3e635, #14532d 70%); box-shadow: inset 0 0 22px #ffffff22, var(--shadow-soft)}
+    .logo svg{width:22px; height:22px; fill:#052e16}
+    .hero h1{margin:24px 0 12px; font-size:clamp(28px,4vw,44px); line-height:1.1}
+    .hero p{margin:0; color:var(--muted); max-width:60ch}
+    .bullets{display:grid; gap:12px; margin-top:22px}
+    .bullets .chip{padding:14px 16px; border-radius:16px; background:linear-gradient(180deg, #163826bb, #0b2419bb); border:1px solid #24543b; box-shadow:var(--shadow-soft)}
+
+    /* Right panel */
+    .panel-wrap{display:grid; place-items:center; padding:clamp(16px,4vw,32px)}
+    .panel{
+      width:min(620px,92vw);
+      background:linear-gradient(180deg, rgba(21,51,36,.72), rgba(11,30,21,.72));
+      backdrop-filter: blur(14px) saturate(1.2);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      border:1px solid #1f4d35; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden
+    }
+    .panel .head{padding:28px 28px 0}
+    .panel h2{margin:0 0 8px; font-size:clamp(20px,2.6vw,28px)}
+    .panel .sub{margin:0 0 22px; color:#cfe9d8}
+
+    form{padding:0 28px 28px; display:grid; gap:16px}
+    .grid{display:grid; gap:14px; grid-template-columns:1fr 1fr}
+    @media (max-width:720px){ .grid{grid-template-columns:1fr} }
+
+    .field{position:relative}
+    .label{
+      position:absolute; left:14px; top:14px; color:#c6e7d1; padding:0 6px; pointer-events:none;
+      transform-origin:left top; transition:.2s ease
+    }
+    .control{
+      width:100%; padding:20px 44px 18px 14px; border-radius:14px; border:1px solid #2a5a40;
+      background:linear-gradient(180deg, #0e2318, #0a1a12); color:var(--text); outline:none; caret-color:var(--accent);
+      box-shadow: inset 0 2px 0 #1b3e2b, inset 0 -1px 0 #0a1a12
+    }
+    .control:focus{box-shadow: var(--focus); border-color:var(--brand)}
+    .control:not(:placeholder-shown) + .label, .control:focus + .label{
+      transform: translateY(-14px) scale(.88); background:#0b1b12; color:#d9f99d
+    }
+
+    .icon-btn{position:absolute; right:10px; top:50%; transform:translateY(-50%); background:#0d2217; border:1px solid #2a5a40; border-radius:12px; width:32px; height:32px; display:grid; place-items:center; cursor:pointer}
+    .icon-btn:hover{border-color:#3a7a56}
+    .icon-btn svg{width:16px; height:16px; fill:#cfe9d8}
+
+    .row{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    .check{display:flex; align-items:center; gap:10px; user-select:none}
+    .check input{appearance:none; width:18px; height:18px; border:1.8px solid #2a5a40; border-radius:6px; display:inline-grid; place-content:center; background:#0f2118}
+    .check input:checked{background:conic-gradient(from 180deg, #16a34a, #a3e635); border-color:#3a7a56}
+    .check input:checked::after{content:""; width:9px; height:9px; border-radius:3px; background:#052e16}
+
+    .hint{font-size:12px; color:#fda4af; margin:-6px 2px 0; display:none}
+    .ok{color:#d1fae5}
+
+    .meter{height:8px; background:#123324; border:1px solid #2a5a40; border-radius:999px; overflow:hidden}
+    .meter > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, #ef4444, #f59e0b, #22c55e); transition:width .25s ease}
+
+    .submit{
+      position:relative; border:none; padding:16px 18px; border-radius:16px; cursor:pointer; font-weight:600; letter-spacing:.2px; color:#052e16;
+      background:linear-gradient(180deg, var(--accent), var(--brand));
+      box-shadow: 0 10px 28px rgba(34,197,94,.35), inset 0 1px 0 #ffffffaa;
+      transition: transform .06s ease, filter .2s ease
+    }
+    .submit[disabled]{opacity:.5; cursor:not-allowed; filter:grayscale(.3)}
+    .submit:hover{filter:saturate(1.08)}
+    .submit:active{transform:translateY(1px)}
+
+    .foot{padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px dashed #29533c; background:linear-gradient(180deg, rgba(17,40,28,.6), rgba(9,24,17,.6))}
+    .badges{display:flex; gap:8px; align-items:center}
+    .badge{padding:8px 10px; border-radius:999px; border:1px solid #2a5a40; background:#0e2318; color:#cfe9d8; font-size:12px}
+
+    .toast{position:fixed; right:20px; bottom:20px; padding:14px 16px; border-radius:14px; background:#0d2217; border:1px solid #2a5a40; box-shadow:var(--shadow-soft); display:none}
+
+    .link{color:#a7f3d0; text-decoration:none}
+    .link:hover{text-decoration:underline}
+
+    @media (prefers-reduced-motion:reduce){ .submit{transition:none} .label{transition:none} }
+
+    /* =========================
+       Custom Select (Role)
+       ========================= */
+    .custom-select { position: relative; }
+    .select-btn{
+      width:100%; padding:20px 44px 18px 14px; border-radius:14px; border:1px solid #2a5a40;
+      background:linear-gradient(180deg,#0e2318,#0a1a12); color:var(--text);
+      display:flex; align-items:center; justify-content:space-between; cursor:pointer;
+      box-shadow: inset 0 2px 0 #1b3e2b, inset 0 -1px 0 #0a1a12;
+    }
+    .select-btn:focus { outline:none; box-shadow: var(--focus); border-color:var(--brand); }
+    .select-btn .value{ pointer-events:none; }
+    .select-btn .caret{
+      width:20px; height:20px; flex:0 0 auto;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="%23cfe9d8" d="M7 10l5 5 5-5z"/></svg>') no-repeat center / 20px 20px;
+      opacity:.9;
+    }
+
+    .select-list{
+      position:absolute; left:0; right:0; top:calc(100% + 8px);
+      background:linear-gradient(180deg, rgba(21,51,36,.92), rgba(11,30,21,.92));
+      backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      border:1px solid #1f4d35; border-radius:14px; box-shadow:var(--shadow);
+      padding:6px; margin:0; list-style:none; max-height:240px; overflow:auto; display:none; z-index:40;
+    }
+    .select-list[aria-hidden="false"]{ display:block; }
+
+    .select-option{
+      padding:12px 12px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+      color:#eaf5ee;
+    }
+    .select-option:hover, .select-option[aria-selected="true"]{
+      background:#14532d; color:#d9f99d;
+    }
+    .select-option .tag{
+      font-size:12px; opacity:.8;
+    }
+
+    /* Float label behavior for custom select */
+    .custom-select .label{
+      transition:.2s ease;
+    }
+    .custom-select.active .label{
+      transform: translateY(-14px) scale(.88); background:#0b1b12; color:#d9f99d;
+    }
+  </style>
+</head>
+<body>
+  <div class="pattern" aria-hidden="true"></div>
+  <div class="wrap" role="main">
+    <section class="hero">
+      <header class="logo" aria-label="AgriPro">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" aria-label="Leaf logo"><path d="M20.7 3.3c-7.3 1.1-12 5.8-14 10.8-1.1 2.8-.9 5.7 1.1 7.7 1.9 1.9 4.9 2.2 7.7 1.1 5-2 9.7-6.7 10.8-14 .1-.7-.5-1.3-1.2-1.1-1.4.3-3.6.9-5.8 2.1-2.2 1.2-4.3 2.8-5.9 4.8-.7.8-1.3 1.6-1.8 2.4.2-1.1.6-2.3 1.1-3.5 1.2-2.6 3.3-5.5 8-10 .5-.4.1-1.3-.6-1.2Z"/></svg>
+        </div>
+        <span>GreenSphere</span>
+      </header>
+
+      <div>
+        <h1>Plant the seed of growth.</h1>
+        <p>Create your account to forecast yields, monitor soil health, and optimize inputs with real-time insights across your fields.</p>
+        <div class="bullets" aria-hidden="true">
+          <div class="chip">✔ Secure authentication & 2FA ready</div>
+          <div class="chip">✔ Role-based access (Farmer, Agronomist, Vendor)</div>
+          <div class="chip">✔ Works on mobile, tablet, and desktop</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel-wrap">
+      <div class="panel" role="dialog" aria-labelledby="signupTitle" aria-describedby="signupDesc">
+        <div class="head">
+          <h2 id="signupTitle">Create your account</h2>
+          <p id="signupDesc" class="sub">It only takes a minute. We’ll use this to personalize your GreenSphere experience.</p>
+        </div>
+
+        <form id="signup" novalidate>
+          <div class="grid">
+            <div class="field">
+              <input id="name" name="name" class="control" type="text" placeholder=" " autocomplete="name" required />
+              <label for="name" class="label">Full name</label>
+            </div>
+            <div class="field">
+              <input id="phone" name="phone" class="control" type="tel" placeholder=" " autocomplete="tel" pattern="^[0-9()+\-\s]{7,16}$" />
+              <label for="phone" class="label">Phone (optional)</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <input id="email" name="email" class="control" type="email" placeholder=" " autocomplete="email" required aria-describedby="emailHelp" />
+            <label for="email" class="label">Email address</label>
+          </div>
+          <small id="emailHelp" class="hint">Please enter a valid email.</small>
+
+          <div class="grid">
+            <div class="field">
+              <input id="password" name="password" class="control" type="password" placeholder=" " minlength="8" autocomplete="new-password" required aria-describedby="pwdHelp" />
+              <label for="password" class="label">Password</label>
+              <button type="button" class="icon-btn" id="togglePwd" aria-label="Show password" title="Show/Hide password">
+                <svg viewBox="0 0 24 24"><path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg>
+              </button>
+            </div>
+            <div class="field">
+              <input id="confirm" name="confirm" class="control" type="password" placeholder=" " minlength="8" autocomplete="new-password" required aria-describedby="confirmHelp" />
+              <label for="confirm" class="label">Confirm password</label>
+              <button type="button" class="icon-btn" id="toggleConfirm" aria-label="Show confirm password" title="Show/Hide password">
+                <svg viewBox="0 0 24 24"><path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+          <small id="pwdHelp" class="hint ok">Use at least 8 characters, mixing letters, numbers & a symbol.</small>
+          <small id="confirmHelp" class="hint">Passwords must match.</small>
+          <small class="hint ok" style="display:block;">Use at least 8 characters with a mix of letters &amp; numbers.</small>
+
+          <div class="grid">
+            <!-- Custom Select for Role -->
+            <div class="field custom-select" id="roleField">
+              <input type="hidden" name="role" id="roleHidden" required />
+              <button type="button" class="select-btn control" id="roleBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="roleLabel roleBtn">
+                <span class="value" id="roleValue"></span>
+                <i class="caret" aria-hidden="true"></i>
+              </button>
+              <label id="roleLabel" class="label">Role</label>
+              <ul class="select-list" id="roleList" role="listbox" aria-hidden="true" tabindex="-1">
+                <li class="select-option" role="option" data-value="Farmer">Farmer <span class="tag">Primary</span></li>
+                <li class="select-option" role="option" data-value="Agronomist">Agronomist</li>
+                <li class="select-option" role="option" data-value="Vendor">Vendor</li>
+                <li class="select-option" role="option" data-value="Researcher">Researcher</li>
+              </ul>
+            </div>
+
+            <div class="field">
+              <input id="location" name="location" class="control" type="text" placeholder=" " autocomplete="address-level2" />
+              <label for="location" class="label">Location (State / District)</label>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="check">
+              <input id="terms" type="checkbox" required />
+              I agree to the
+              <a class="link" href="#" onclick="alert('Open Terms of Service route')">Terms</a>
+              &amp;
+              <a class="link" href="#" onclick="alert('Open Privacy Policy route')">Privacy</a>.
+            </label>
+            <!-- ROUTE TO LOGIN -->
+            <a class="link" href="{{ url_for('login_page') }}">Have an account? Sign in</a>
+          </div>
+
+          <button id="submitBtn" class="submit" type="submit" disabled>Create account</button>
+        </form>
+
+        <div class="foot">
+          <small>Secure by design</small>
+          <div class="badges">
+            <span class="badge">ISO-27001 Ready</span>
+            <span class="badge">GDPR Aligned</span>
+            <span class="badge">2FA Optional</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" id="toast">Account created! Redirecting…</div>
+
+  <script>
+    const form = document.getElementById('signup');
+    const nameEl = document.getElementById('name');
+    const phoneEl = document.getElementById('phone');
+    const emailEl = document.getElementById('email');
+    const passEl = document.getElementById('password');
+    const confirmEl = document.getElementById('confirm');
+    const termsEl = document.getElementById('terms');
+    const submitBtn = document.getElementById('submitBtn');
+    const meterBar = document.getElementById('meterBar');
+    const emailHelp = document.getElementById('emailHelp');
+    const confirmHelp = document.getElementById('confirmHelp');
+    const toast = document.getElementById('toast');
+
+    // ===== Custom Select (Role) =====
+    const roleField = document.getElementById('roleField');
+    const roleBtn = document.getElementById('roleBtn');
+    const roleList = document.getElementById('roleList');
+    const roleHidden = document.getElementById('roleHidden');
+    const roleValue = document.getElementById('roleValue');
+    const roleLabel = document.getElementById('roleLabel');
+    const roleOptions = Array.from(roleList.querySelectorAll('.select-option'));
+
+    let roleOpen = false;
+    let roleIndex = -1;
+
+    function openRole(){
+      roleOpen = true;
+      roleBtn.setAttribute('aria-expanded','true');
+      roleList.setAttribute('aria-hidden','false');
+      roleList.focus({preventScroll:true});
+    }
+    function closeRole(){
+      roleOpen = false;
+      roleBtn.setAttribute('aria-expanded','false');
+      roleList.setAttribute('aria-hidden','true');
+      roleBtn.focus({preventScroll:true});
+    }
+    function setRole(value, labelEl){
+      roleHidden.value = value;
+      roleValue.textContent = value;
+      roleOptions.forEach(o => o.setAttribute('aria-selected', o === labelEl ? 'true':'false'));
+      roleField.classList.add('active'); // float label
+      validate();
+    }
+
+    roleBtn.addEventListener('click', () => {
+      roleOpen ? closeRole() : openRole();
+    });
+
+    roleOptions.forEach((opt,i) => {
+      opt.addEventListener('click', () => {
+        setRole(opt.dataset.value, opt);
+        closeRole();
+      });
+      opt.addEventListener('mousemove', () => { roleIndex = i; });
+    });
+
+    // Keyboard support
+    roleBtn.addEventListener('keydown', (e) => {
+      if(['ArrowDown','Enter',' '].includes(e.key)){ e.preventDefault(); openRole(); roleIndex = Math.max(0, roleIndex); highlightRole(); }
+    });
+    roleList.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){ e.preventDefault(); closeRole(); return; }
+      if(e.key === 'ArrowDown'){ e.preventDefault(); roleIndex = Math.min(roleOptions.length-1, roleIndex+1); highlightRole(); }
+      if(e.key === 'ArrowUp'){ e.preventDefault(); roleIndex = Math.max(0, roleIndex-1); highlightRole(); }
+      if(e.key === 'Enter'){ e.preventDefault(); const opt = roleOptions[roleIndex] || roleOptions[0]; setRole(opt.dataset.value, opt); closeRole(); }
+    });
+    function highlightRole(){
+      roleOptions.forEach((o,idx)=>{ o.classList.toggle('is-hover', idx===roleIndex); });
+      const target = roleOptions[roleIndex];
+      if(target) target.scrollIntoView({block:'nearest'});
+    }
+    document.addEventListener('click', (e) => {
+      if(!roleField.contains(e.target) && roleOpen) closeRole();
+    });
+
+    // Strength estimator
+    function strength(p){
+      let s = 0; if(!p) return 0;
+      if(p.length >= 8) s+=25;
+      if(/[A-Z]/.test(p)) s+=20;
+      if(/[a-z]/.test(p)) s+=20;
+      if(/\d/.test(p)) s+=20;
+      if(/[^A-Za-z0-9]/.test(p)) s+=15;
+      return Math.min(100,s);
+    }
+
+    function validate(){
+      const emailValid = emailEl.validity.valid;
+      emailHelp.style.display = emailValid || !emailEl.value ? 'none' : 'block';
+
+      const passScore = strength(passEl.value);
+      meterBar.style.width = passScore + '%';
+
+      const match = confirmEl.value && (confirmEl.value === passEl.value);
+      confirmHelp.style.display = match || !confirmEl.value ? 'none' : 'block';
+
+      const nameOk = nameEl.value.trim().length >= 2;
+      const roleOk = !!roleHidden.value; // uses hidden input
+      const termsOk = termsEl.checked;
+      const passOk = passEl.value.length >= 8 && passScore >= 45;
+
+      submitBtn.disabled = !(emailValid && passOk && match && nameOk && roleOk && termsOk);
+    }
+
+    [emailEl, passEl, confirmEl, nameEl, termsEl, phoneEl].forEach(el => {
+      el.addEventListener('input', validate);
+      el.addEventListener('change', validate);
+    });
+    roleHidden.addEventListener('change', validate);
+    validate();
+
+    // Show / hide password toggles
+    document.getElementById('togglePwd').addEventListener('click', () => {
+      const t = passEl.type === 'password' ? 'text' : 'password';
+      passEl.type = t;
+    });
+    document.getElementById('toggleConfirm').addEventListener('click', () => {
+      const t = confirmEl.type === 'password' ? 'text' : 'password';
+      confirmEl.type = t;
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true; submitBtn.textContent = 'Creating…';
+
+      const payload = {
+        name: nameEl.value.trim(),
+        phone: phoneEl.value.trim() || null,
+        email: emailEl.value.trim(),
+        password: passEl.value,
+        role: roleHidden.value,
+        location: document.getElementById('location').value.trim() || null,
+        acceptTerms: termsEl.checked
+      };
+
+      try{
+        await new Promise(r=>setTimeout(r, 900)); // demo delay
+        toast.style.display='block';
+        setTimeout(()=>{ toast.style.display='none'; submitBtn.textContent='Create account'; submitBtn.disabled=false; /* window.location.href = '/verify-email' */ }, 1600);
+      }catch(err){
+        alert(err.message || 'Something went wrong. Please try again.');
+        submitBtn.textContent='Create account'; submitBtn.disabled=false;
+      }
+    });
+
+    // Keyboard focus outlines only after Tab
+    function handleFirstTab(e){
+      if(e.key === 'Tab'){
+        document.body.classList.add('user-is-tabbing');
+        window.removeEventListener('keydown', handleFirstTab);
+      }
+    }
+    window.addEventListener('keydown', handleFirstTab);
+  </script>
+</body>
+</html>

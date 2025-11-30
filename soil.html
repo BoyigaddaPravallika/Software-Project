@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Greensphere | Soil Report</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Soil Report — NPK & pH insights for your farm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1b12;
+      --card:#0f2518cc;
+      --card-2:#0f2518;
+      --brand:#22c55e;
+      --brand-600:#16a34a;
+      --brand-700:#15803d;
+      --accent:#a3e635;
+      --text:#eaf5ee;
+      --muted:#badec6;
+      --line:#24543b;
+      --focus: 0 0 0 4px #22c55e66, 0 0 0 8px #22c55e22;
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(0,0,0,.35), 0 6px 24px rgba(0,0,0,.25);
+      --shadow-soft: 0 2px 10px rgba(0,0,0,.25);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% 10%, #134e4a 0%, transparent 55%),
+                  radial-gradient(900px 500px at 85% 90%, #166534 0%, transparent 50%),
+                  linear-gradient(180deg, #07100a, var(--bg));
+      overflow:auto; padding:28px;
+    }
+
+    .card{
+      max-width:960px; margin:0 auto; background:linear-gradient(180deg, rgba(21,51,36,.72), rgba(11,30,21,.72));
+      border-radius:16px; padding:20px; border:1px solid var(--line); box-shadow:var(--shadow-soft);
+      backdrop-filter: blur(16px);
+    }
+
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    .logo-mark{width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:conic-gradient(from 160deg, #22c55e, #a3e635, #14532d 70%);}
+
+    .subtitle{
+      margin:0 0 18px;
+      font-size:0.92rem;
+      color:var(--muted);
+    }
+
+    .grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px}
+    @media (max-width:920px){ .grid{grid-template-columns:1fr} }
+
+    .metric{
+      background:linear-gradient(180deg,#0f2419,#08140d);
+      padding:14px; border-radius:12px; border:1px solid #2d6b49; color:#cfe9d8;
+      transition:transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .metric:focus-within{
+      transform:translateY(-1px);
+      border-color:var(--accent);
+      box-shadow:0 0 0 1px #22c55e55;
+    }
+    .metric h4{margin:0 0 6px}
+    .metric p{margin:0; color:var(--muted)}
+
+    .actions{display:flex; gap:8px}
+    .btn{
+      padding:10px 14px; border-radius:12px; border:none; font-weight:600; cursor:pointer;
+      display:inline-flex; align-items:center; gap:6px; font-size:0.95rem;
+    }
+    .btn.primary{
+      background:linear-gradient(180deg,var(--accent),var(--brand)); color:#052e16;
+      box-shadow:0 10px 30px rgba(21,128,61,0.45);
+    }
+    .btn.primary:disabled{opacity:0.7; cursor:wait; box-shadow:none;}
+    .btn.ghost{background:transparent; border:1px solid var(--line); color:#d7f3e2}
+
+    a{color:inherit; text-decoration:none}
+
+    input[type="number"]{
+      width:100%; padding:8px 9px; border-radius:8px; border:1px solid var(--line);
+      background:var(--card-2); color:var(--text); font:inherit;
+    }
+    input[type="number"]:focus{
+      outline:none;
+      box-shadow:var(--focus);
+      border-color:var(--accent);
+    }
+
+    #result{
+      position:relative;
+      overflow:hidden;
+    }
+    #result .value{
+      font-size:1.4em;
+      color:var(--accent);
+      font-weight:700;
+    }
+    #result .pill{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid #166534;
+      font-size:0.75rem;
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+      color:#bbf7d0;
+      margin-bottom:6px;
+    }
+    #result .hint{
+      margin-top:4px;
+      font-size:0.85rem;
+      color:var(--muted);
+    }
+
+    .fade-in{
+      animation:fadeInUp 0.32s ease-out;
+    }
+    @keyframes fadeInUp{
+      from{opacity:0; transform:translateY(6px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    .status-text{
+      font-size:0.85rem;
+      color:var(--muted);
+      margin-top:6px;
+      min-height:1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path d="M20.7 3.3c-7.3 1.1-12 5.8-14 10.8-1.1 2.8-.9 5.7 1.1 7.7 1.9 1.9 4.9 2.2 7.7 1.1 5-2 9.7-6.7 10.8-14 .1-.7-.5-1.3-1.2-1.1-1.4.3-3.6.9-5.8 2.1-2.2 1.2-4.3 2.8-5.9 4.8-.7.8-1.3 1.6-1.8 2.4.2-1.1.6-2.3 1.1-3.5 1.2-2.6 3.3-5.5 8-10 .5-.4.1-1.3-.6-1.2Z" fill="#052e16"/>
+          </svg>
+        </div>
+        <div>Greensphere — Soil Report</div>
+      </div>
+
+      <div class="actions">
+        <a class="btn ghost" href="{{ url_for('home_page') }}">Back</a>
+        <button class="btn primary" id="runReport">
+          <span id="runLabel">Run report</span>
+          <span id="runSpinner" style="display:none">⟳</span>
+        </button>
+      </div>
+    </header>
+
+    <p class="subtitle">
+      Enter your soil and climate readings to get an AI-powered crop recommendation tailored to your field.
+    </p>
+
+    <section>
+      <form id="soilForm" style="margin-bottom:24px">
+        <div class="grid">
+          <div class="metric">
+            <h4><label for="Nitrogen">Nitrogen (N)</label></h4>
+            <input type="number" id="Nitrogen" name="Nitrogen" required
+                   placeholder="e.g. 90">
+          </div>
+          <div class="metric">
+            <h4><label for="Phosporus">Phosphorus (P)</label></h4>
+            <input type="number" id="Phosporus" name="Phosporus" required
+                   placeholder="e.g. 40">
+          </div>
+          <div class="metric">
+            <h4><label for="Potassium">Potassium (K)</label></h4>
+            <input type="number" id="Potassium" name="Potassium" required
+                   placeholder="e.g. 40">
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:12px">
+          <div class="metric">
+            <h4><label for="Temperature">Temperature (°C)</label></h4>
+            <input type="number" step="0.01" id="Temperature" name="Temperature" required
+                   placeholder="e.g. 26.5">
+          </div>
+          <div class="metric">
+            <h4><label for="Humidity">Humidity (%)</label></h4>
+            <input type="number" step="0.01" id="Humidity" name="Humidity" required
+                   placeholder="e.g. 80.0">
+          </div>
+          <div class="metric">
+            <h4><label for="Ph">pH Level</label></h4>
+            <input type="number" step="0.01" id="Ph" name="Ph" required
+                   placeholder="e.g. 6.5">
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:12px">
+          <div class="metric" style="grid-column:span 3">
+            <h4><label for="Rainfall">Rainfall (mm)</label></h4>
+            <input type="number" step="0.01" id="Rainfall" name="Rainfall" required
+                   placeholder="e.g. 200.0">
+          </div>
+        </div>
+      </form>
+
+      <div class="status-text" id="statusText"></div>
+
+      <div id="result" class="metric" style="display:none; margin-top:24px; text-align:center">
+  <span class="pill">Recommended Crop</span>
+  <h4 style="margin-top:6px;margin-bottom:6px;">Best suited for your soil</h4>
+  <p class="value">—</p>
+  <p class="hint" id="resultHint">
+    Based on your NPK, climate, pH and rainfall inputs.
+  </p>
+
+  <!-- NEW: crop image -->
+  <div id="cropImageWrapper" style="margin-top:14px; display:none;">
+    <img id="cropImage"
+         src=""
+         alt="Recommended crop"
+         style="max-width:220px; border-radius:12px;
+                border:1px solid #24543b;
+                box-shadow:0 8px 20px rgba(0,0,0,0.35);" />
+  </div>
+</div>
+
+    </section>
+  </div>
+
+  <script>
+    
+    const PREDICT_URL = "{{ url_for('predict_crop') }}";
+
+    const runBtn = document.getElementById('runReport');
+    const runLabel = document.getElementById('runLabel');
+    const runSpinner = document.getElementById('runSpinner');
+    const form = document.getElementById('soilForm');
+    const resultCard = document.getElementById('result');
+    const resultValue = resultCard.querySelector('.value');
+    const statusText = document.getElementById('statusText');
+    const cropImageWrapper = document.getElementById('cropImageWrapper');
+    const cropImage = document.getElementById('cropImage');
+
+    function setLoading(isLoading, message) {
+      runBtn.disabled = isLoading;
+      runSpinner.style.display = isLoading ? 'inline-block' : 'none';
+      runLabel.textContent = isLoading ? 'Analyzing...' : 'Run report';
+      statusText.textContent = message || '';
+    }
+
+    runBtn.addEventListener('click', async () => {
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      setLoading(true, 'Sending your soil data to the model…');
+
+      try {
+        const formData = Object.fromEntries(new FormData(form));
+
+        Object.keys(formData).forEach(key => {
+          formData[key] = parseFloat(formData[key]);
+        });
+
+        const response = await fetch(PREDICT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP ${response.status}: ${errorText}`);
+        }
+
+        const data = await response.json();
+
+       if (data.success) {
+  // set crop name
+  resultValue.textContent = data.result;
+
+  // show text card
+  resultCard.style.display = 'block';
+  resultCard.classList.remove('fade-in');
+  void resultCard.offsetWidth; // reflow to restart animation
+  resultCard.classList.add('fade-in');
+
+  // NEW: show crop image if backend sent URL
+  if (data.image_url) {
+    cropImage.src = data.image_url;
+    cropImage.alt = data.result + ' crop image';
+    cropImageWrapper.style.display = 'block';
+  } else {
+    cropImageWrapper.style.display = 'none';
+  }
+
+  setLoading(false, 'Prediction complete ✔');
+} else {
+  throw new Error(data.error || 'Prediction failed');
+}
+
+      } catch (e) {
+        alert('Failed to get crop recommendation: ' + (e.message || e));
+        setLoading(false, 'Something went wrong while predicting.');
+      }
+    });
+  </script>
+</body>
+</html>

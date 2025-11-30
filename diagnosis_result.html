@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenSphere | Diagnosis Result</title>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1b12;
+      --card:#0f2518cc;
+      --brand:#22c55e;
+      --accent:#a3e635;
+      --text:#eaf5ee;
+      --muted:#badec6;
+      --line:#24543b;
+      --focus: 0 0 0 4px #22c55e66, 0 0 0 8px #22c55e22;
+      --shadow-soft: 0 2px 10px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, #134e4a 0%, transparent 55%),
+        radial-gradient(900px 500px at 85% 90%, #166534 0%, transparent 50%),
+        linear-gradient(180deg, #07100a, var(--bg));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .pattern{
+      position:fixed; inset:0; pointer-events:none; opacity:.25; mix-blend:overlay;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%2322c55e"/><stop offset="100%" stop-color="%23a3e635"/></linearGradient></defs><g fill="none" stroke="url(%23g)" stroke-opacity="0.5"><path d="M0 240c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/><path d="M0 280c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/><path d="M0 200c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/></g><g fill="url(%23g)" fill-opacity="0.15"><circle cx="60" cy="70" r="2"/><circle cx="120" cy="220" r="2"/><circle cx="260" cy="140" r="2"/></g></svg>');
+      background-size:480px 480px; filter:saturate(1.1) contrast(1.1);
+    }
+    .container{
+      max-width:1000px;
+      margin:32px auto;
+      padding:24px;
+    }
+    header.top{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-bottom:20px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700;}
+    .logo-mark{width:40px; height:40px; border-radius:12px; display:grid; place-items:center;
+      background:conic-gradient(from 160deg,#22c55e,#a3e635,#14532d);
+      box-shadow: inset 0 0 22px #ffffff22, var(--shadow-soft);
+    }
+    .brand span{font-size:20px;}
+    .back{
+      padding:8px 14px; border-radius:12px;
+      border:1px solid #24543b;
+      background:linear-gradient(180deg,#0e2318,#0b1b12);
+      color:#d7f3e2; text-decoration:none; font-weight:600;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .back svg{width:16px; height:16px; fill:#a3e635}
+
+    .card{
+      display:grid;
+      grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+      gap:22px;
+      padding:22px;
+      border-radius:18px;
+      border:1px solid #24543b;
+      background:linear-gradient(180deg, rgba(21,51,36,.78), rgba(11,30,21,.85));
+      box-shadow:var(--shadow-soft);
+    }
+    @media(max-width:840px){
+      .card{grid-template-columns:1fr;}
+    }
+
+    .preview-box{
+      border-radius:14px;
+      background:#052e16;
+      overflow:hidden;
+      min-height:260px;
+      display:grid;
+      place-items:center;
+    }
+    .preview-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .info h2{margin:0 0 8px; font-size:22px;}
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid #24543b;
+      background:#0f2318;
+      font-size:12px; color:#cfe9d8;
+      margin-bottom:16px;
+    }
+    .info-section{margin-bottom:14px;}
+    .info-section h3{
+      margin:0 0 4px;
+      font-size:15px;
+      color:#bbf7d0;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+    }
+    .info-section p{
+      margin:0;
+      font-size:14px;
+      line-height:1.5;
+      color:#dbeedd;
+    }
+    .note{
+      margin-top:12px;
+      font-size:12px;
+      color:#9fd6b5;
+    }
+  </style>
+</head>
+<body>
+  <div class="pattern" aria-hidden="true"></div>
+  <main class="container" role="main">
+    <header class="top">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="M20.7 3.3c-7.3 1.1-12 5.8-14 10.8-1.1 2.8-.9 5.7 1.1 7.7 1.9 1.9 4.9 2.2 7.7 1.1 5-2 9.7-6.7 10.8-14 .1-.7-.5-1.3-1.2-1.1-1.4.3-3.6.9-5.8 2.1-2.2 1.2-4.3 2.8-5.9 4.8-.7.8-1.3 1.6-1.8 2.4.2-1.1.6-2.3 1.1-3.5 1.2-2.6 3.3-5.5 8-10 .5-.4.1-1.3-.6-1.2Z" fill="#052e16"/>
+          </svg>
+        </div>
+        <span>GreenSphere — Diagnosis Result</span>
+      </div>
+
+      <a class="back" href="{{ url_for('crop_diagnosis_page') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11H7.8l5.6-5.6L12 4 4 12l8 8 1.4-1.4L7.8 13H20v-2z"/>
+        </svg>
+        Back to diagnosis
+      </a>
+    </header>
+
+    <section class="card" aria-label="Diagnosis result">
+      <div class="preview-box">
+        {% if image_url %}
+          <img src="{{ image_url }}" alt="Uploaded leaf image">
+        {% else %}
+          <span>No image available.</span>
+        {% endif %}
+      </div>
+
+      <div class="info">
+        <div class="pill">
+          <span>Diagnosis</span>
+        </div>
+
+        <h2>{{ disease_name or 'Unknown disease' }}</h2>
+
+        <div class="info-section">
+          <h3>Cause</h3>
+          <p>{{ cause or 'Details not available for this disease.' }}</p>
+        </div>
+
+        <div class="info-section">
+          <h3>Cure / Management</h3>
+          <p>{{ cure or 'Treatment information not available.' }}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

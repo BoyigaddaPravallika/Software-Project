@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgriPro | Sign in</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Sign in to AgriPro — a modern platform for smart agriculture and farm analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1b12;
+      --card:#0f2518cc;
+      --card-2:#0f2518;
+      --brand:#22c55e;
+      --brand-600:#16a34a;
+      --brand-700:#15803d;
+      --accent:#a3e635;
+      --text:#eaf5ee;
+      --muted:#badec6;
+      --danger:#ef4444;
+      --focus: 0 0 0 4px #22c55e66, 0 0 0 8px #22c55e22;
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(0,0,0,.35), 0 6px 24px rgba(0,0,0,.25);
+      --shadow-soft: 0 2px 10px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% 10%, #134e4a 0%, transparent 55%),
+                  radial-gradient(900px 500px at 85% 90%, #166534 0%, transparent 50%),
+                  linear-gradient(180deg, #07100a, var(--bg));
+      overflow:hidden;
+    }
+
+    .pattern{
+      position:fixed; inset:0; pointer-events:none; opacity:.25; mix-blend:overlay;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%2322c55e"/><stop offset="100%" stop-color="%23a3e635"/></linearGradient></defs><g fill="none" stroke="url(%23g)" stroke-opacity="0.5"><path d="M0 240c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/><path d="M0 280c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/><path d="M0 200c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/></g><g fill="url(%23g)" fill-opacity="0.15"><circle cx="60" cy="70" r="2"/><circle cx="120" cy="220" r="2"/><circle cx="260" cy="140" r="2"/></g></svg>');
+      background-size: 480px 480px;
+      filter:saturate(1.1) contrast(1.1);
+    }
+
+    .wrap{position:relative; height:100%; display:grid; grid-template-columns: 1.1fr .9fr;}
+    @media (max-width: 960px){ .wrap{grid-template-columns: 1fr;} }
+
+    /* Left promo/branding */
+    .hero{
+      position:relative; padding: clamp(24px, 6vw, 56px);
+      display:flex; flex-direction:column; justify-content:space-between; min-height:100%;
+    }
+    .logo{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px}
+    .logo-mark{width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:conic-gradient(from 160deg, #22c55e, #a3e635, #14532d 70%); box-shadow: inset 0 0 22px #ffffff22, var(--shadow-soft)}
+    .logo svg{width:22px; height:22px; fill:#052e16}
+
+    .hero h1{margin:24px 0 12px; font-size: clamp(28px, 4vw, 44px); line-height:1.1;}
+    .hero p{margin:0; color:var(--muted); max-width:60ch}
+
+    /* Feature grid */
+    .features{
+      margin-top:28px;
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:22px;
+      max-width:560px;
+    }
+    @media (max-width:640px){ .features{grid-template-columns:1fr; max-width:420px;} }
+
+    .feature{
+      display:flex; align-items:center; gap:18px;
+      padding:22px;
+      min-height:112px;
+      border-radius:20px;
+      background:linear-gradient(180deg, #163826cc, #0b2419cc);
+      border:1px solid #24543b; box-shadow: var(--shadow-soft);
+      position:relative; overflow:hidden;
+      transition: transform .08s ease, filter .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .feature::after{
+      content:""; position:absolute; inset:-1px; border-radius:20px;
+      background: radial-gradient(160px 52px at var(--mx,140px) var(--my,28px), #22c55e22, transparent 70%);
+      pointer-events:none; transition: opacity .2s ease; opacity:.5;
+    }
+    .feature:hover{
+      transform: translateY(-1px);
+      filter:saturate(1.07);
+      border-color:#2f6c4c;
+      box-shadow: 0 12px 28px rgba(0,0,0,.3);
+    }
+
+    .ico{
+      flex:0 0 clamp(44px, 5vw, 52px);
+      height: clamp(44px, 5vw, 52px);
+      width: clamp(44px, 5vw, 52px);
+      display:grid; place-items:center;
+      border-radius:12px; background:linear-gradient(180deg, #1a3b2c, #0f241a); border:1px solid #2b5a40;
+      box-shadow: inset 0 1px 0 #1f3c2c, inset 0 -1px 0 #0a1a12;
+      color: #b7f6c8;
+    }
+    .ico svg{ width:70%; height:70%; display:block; }
+    .ico svg [data-s="stroke"]{ stroke: currentColor; }
+    .ico svg [data-f="fill"]{ fill: currentColor; opacity:.85; }
+    .ico svg [data-m="muted"]{ stroke: currentColor; opacity:.45; }
+
+    .txt{
+      font-weight:600; letter-spacing:.2px; color:#eaf5ee;
+      font-size: clamp(16px, 1.75vw, 19px);
+      line-height:1.2;
+    }
+
+    /* Right auth card */
+    .panel-wrap{display:grid; place-items:center; padding: clamp(16px, 4vw, 32px)}
+    .panel{
+      width:min(520px, 92vw);
+      background: linear-gradient(180deg, rgba(21,51,36,.72), rgba(11,30,21,.72));
+      backdrop-filter: blur(14px) saturate(1.2);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      border:1px solid #1f4d35; border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panel .head{padding:28px 28px 0}
+    .panel h2{margin:0 0 8px; font-size: clamp(20px, 2.6vw, 28px)}
+    .panel .sub{margin:0 0 22px; color:#cfe9d8}
+
+    form{padding: 0 28px 28px; display:grid; gap:16px}
+    .field{position:relative}
+    .label{position:absolute; left:14px; top:14px; color:#c6e7d1; background:transparent; padding:0 6px; pointer-events:none; transform-origin:left top; transition:.2s ease}
+    .control{
+      width:100%; padding:20px 44px 18px 14px; border-radius:14px; border:1px solid #2a5a40; background:linear-gradient(180deg, #0e2318, #0a1a12); color:var(--text);
+      outline:none; caret-color: var(--accent);
+      box-shadow: inset 0 2px 0 #1b3e2b, inset 0 -1px 0 #0a1a12;
+    }
+    .control:focus{box-shadow: var(--focus); border-color:var(--brand)}
+    .control:not(:placeholder-shown) + .label,
+    .control:focus + .label{transform: translateY(-14px) scale(.88); background: #0b1b12; color: #d9f99d}
+
+    .icon-btn{position:absolute; right:10px; top:50%; transform:translateY(-50%); background:#0d2217; border:1px solid #2a5a40; border-radius:12px; width:32px; height:32px; display:grid; place-items:center; cursor:pointer}
+    .icon-btn:hover{border-color:#3a7a56}
+    .icon-btn svg{width:16px;height:16px; fill:#cfe9d8}
+
+    .row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .check{display:flex; align-items:center; gap:10px; user-select:none}
+    .check input{appearance:none; width:18px;height:18px;border:1.8px solid #2a5a40;border-radius:6px; display:inline-grid; place-content:center; background:#0f2118}
+    .check input:checked{background:conic-gradient(from 180deg, #16a34a, #a3e635); border-color:#3a7a56}
+    .check input:checked::after{content:""; width:9px; height:9px; border-radius:3px; background:#052e16}
+
+    .link{color:#a7f3d0; text-decoration:none}
+    .link:hover{text-decoration:underline}
+
+    .submit{
+      position:relative; border:none; padding:16px 18px; border-radius:16px; cursor:pointer; font-weight:600; letter-spacing:.2px; color:#052e16;
+      background:linear-gradient(180deg, var(--accent), var(--brand));
+      box-shadow: 0 10px 28px rgba(34,197,94,.35), inset 0 1px 0 #ffffffaa;
+      transition: transform .06s ease, filter .2s ease;
+    }
+    .submit[disabled]{opacity:.5; cursor:not-allowed; filter:grayscale(.3)}
+    .submit:hover{filter:saturate(1.1)}
+    .submit:active{transform:translateY(1px)}
+
+    .foot{padding: 18px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px dashed #29533c; background:linear-gradient(180deg, rgba(17,40,28,.6), rgba(9,24,17,.6))}
+    .foot small{color:#cfe9d8}
+
+    .badges{display:flex; gap:8px; align-items:center}
+    .badge{padding:8px 10px; border-radius:999px; border:1px solid #2a5a40; background:#0e2318; color:#cfe9d8; font-size:12px}
+
+    .toast{position:fixed; right:20px; bottom:20px; padding:14px 16px; border-radius:14px; background:#0d2217; border:1px solid #2a5a40; box-shadow:var(--shadow-soft); display:none}
+  </style>
+</head>
+<body>
+  <div class="pattern" aria-hidden="true"></div>
+  <div class="wrap" role="main">
+    <!-- Branding / value prop -->
+    <section class="hero">
+      <header class="logo" aria-label="AgriPro">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" aria-label="Leaf logo"><path d="M20.7 3.3c-7.3 1.1-12 5.8-14 10.8-1.1 2.8-.9 5.7 1.1 7.7 1.9 1.9 4.9 2.2 7.7 1.1 5-2 9.7-6.7 10.8-14 .1-.7-.5-1.3-1.2-1.1-1.4.3-3.6.9-5.8 2.1-2.2 1.2-4.3 2.8-5.9 4.8-.7.8-1.3 1.6-1.8 2.4.2-1.1.6-2.3 1.1-3.5 1.2-2.6 3.3-5.5 8-10 .5-.4.1-1.3-.6-1.2Z"/></svg>
+        </div>
+        <span>GreenShere</span>
+      </header>
+
+      <div>
+        <h1>Grow smarter. Harvest more.</h1>
+        <p>Log in to monitor soil health, forecast yields, and optimize irrigation with real-time insights across your fields.</p>
+
+        <!-- 2×2 Feature grid -->
+        <div class="features" aria-hidden="true">
+          <!-- Crop Management -->
+          <div class="feature" onmousemove="this.style.setProperty('--mx', event.offsetX + 'px'); this.style.setProperty('--my', event.offsetY + 'px');">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path data-s="stroke" d="M6 9c3 0 5-2.5 6-6 1 3.5 3 6 6 6" stroke-width="1.8" stroke-linecap="round"/>
+                <path data-s="stroke" data-m="muted" d="M12 13v7" stroke-width="1.8" stroke-linecap="round"/>
+                <path data-s="stroke" d="M4 20h16" stroke-width="1.8" stroke-linecap="round"/>
+                <path data-s="stroke" d="M7.5 13c-1.5 0-3 1.3-3 3 2 0 3.5-1 4.5-2 .7-.7.9-1 .9-1s-.5 0-2.4 0Z" stroke-width="1.2" stroke-linecap="round"/>
+                <path data-s="stroke" d="M16.5 13c1.5 0 3 1.3 3 3-2 0-3.5-1-4.5-2-.7-.7-.9-1-.9-1s.5 0 2.4 0Z" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="txt">Crop Management</div>
+          </div>
+
+          <!-- Real-time Analytics -->
+          <div class="feature" onmousemove="this.style.setProperty('--mx', event.offsetX + 'px'); this.style.setProperty('--my', event.offsetY + 'px');">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect data-s="stroke" x="4" y="11" width="3.5" height="7" rx="1" stroke-width="1.8"/>
+                <rect data-s="stroke" x="10.25" y="7" width="3.5" height="11" rx="1" stroke-width="1.8"/>
+                <rect data-s="stroke" x="16.5" y="4" width="3.5" height="14" rx="1" stroke-width="1.8"/>
+                <path data-s="stroke" d="M3.5 16.5l4.5-3.5 3.5 2.5 4.5-5 4.5 2.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="txt">Real-time Analytics</div>
+          </div>
+
+          <!-- Weather Forecasting -->
+          <div class="feature" onmousemove="this.style.setProperty('--mx', event.offsetX + 'px'); this.style.setProperty('--my', event.offsetY + 'px');">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle data-s="stroke" cx="8" cy="8" r="3" stroke-width="1.6"/>
+                <path data-s="stroke" data-m="muted" d="M8 3v1.5M8 11.5V13M3 8h1.5M11.5 8H13M4.6 4.6l1 1M10.4 10.4l1 1M4.6 11.4l1-1M10.4 5.6l1-1" stroke-width="1.2" stroke-linecap="round"/>
+                <path data-s="stroke" d="M7 17h7.2a3.3 3.3 0 0 0 0-6.6 4.8 4.8 0 0 0-9 .8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="txt">Weather Forecasting</div>
+          </div>
+
+          <!-- Market Insights -->
+          <div class="feature" onmousemove="this.style.setProperty('--mx', event.offsetX + 'px'); this.style.setProperty('--my', event.offsetY + 'px');">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path data-s="stroke" d="M3 20h18" stroke-width="1.8" stroke-linecap="round"/>
+                <path data-s="stroke" d="M4 16l5-5 4 4 6-7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path data-s="stroke" d="M17 6h4v4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="txt">Market Insights</div>
+          </div>
+        </div>
+      </div>
+
+      <div aria-hidden="true"></div>
+    </section>
+
+    <!-- Auth panel -->
+    <aside class="panel-wrap">
+      <div class="panel" role="dialog" aria-labelledby="authTitle" aria-describedby="authDesc">
+        <div class="head">
+          <h2 id="authTitle">Welcome back</h2>
+          <p id="authDesc" class="sub">Enter your credentials to access your AgriPro dashboard.</p>
+        </div>
+        <form id="form" novalidate>
+          <div class="field">
+            <input id="email" name="email" class="control" type="email" placeholder=" " autocomplete="email" required aria-describedby="emailHelp" />
+            <label for="email" class="label">Email address</label>
+          </div>
+          <small id="emailHelp" style="margin:-6px 2px 4px;color:#fda4af;display:none">Please enter a valid email.</small>
+
+          <div class="field">
+            <input id="password" name="password" class="control" type="password" placeholder=" " autocomplete="current-password" minlength="8" required />
+            <label for="password" class="label">Password</label>
+            <button type="button" class="icon-btn" id="togglePwd" aria-label="Show password" title="Show/Hide password">
+              <svg viewBox="0 0 24 24"><path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg>
+            </button>
+          </div>
+
+          <div class="row">
+            <label class="check"><input id="remember" type="checkbox" name="remember" aria-label="Remember me"/> Remember me</label>
+            <a class="link" href="#" onclick="alert('Use your reset link route here.')">Forgot password?</a>
+          </div>
+
+          <button id="submitBtn" class="submit" type="submit" disabled>Sign in</button>
+        </form>
+        <div class="foot">
+          <small>New to AgriPro?</small>
+          <div class="badges">
+            <!-- ROUTE TO CREATE ACCOUNT -->
+            <a class="badge" href="{{ url_for('create_account_page') }}">Create account</a>
+            <span class="badge" aria-hidden="true">ISO-27001 Ready</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" id="toast">Signed in! Redirecting…</div>
+
+  <script>
+    const form = document.getElementById('form');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const submitBtn = document.getElementById('submitBtn');
+    const emailHelp = document.getElementById('emailHelp');
+    const toast = document.getElementById('toast');
+
+    // Show / hide password
+    document.getElementById('togglePwd').addEventListener('click', () => {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+    });
+
+    function validate(){
+      const validEmail = email.validity.valid;
+      emailHelp.style.display = validEmail || !email.value ? 'none' : 'block';
+      const passOk = password.value.length >= 8;
+      submitBtn.disabled = !(validEmail && passOk);
+    }
+
+    password.addEventListener('input', validate);
+    email.addEventListener('input', validate);
+    validate();
+
+    // Demo submit handler
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true; submitBtn.textContent = 'Signing in…';
+      setTimeout(()=>{
+        toast.style.display='block';
+        setTimeout(()=>{ toast.style.display='none'; submitBtn.textContent='Sign in'; submitBtn.disabled=false; }, 1600);
+      }, 900);
+    });
+
+    // Keyboard-focus outline only after Tab
+    function handleFirstTab(e){
+      if(e.key === 'Tab'){
+        document.body.classList.add('user-is-tabbing');
+        window.removeEventListener('keydown', handleFirstTab);
+      }
+    }
+    window.addEventListener('keydown', handleFirstTab);
+  </script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgriPro | Market Analysis</title>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1b12; --card:#0f2518cc; --card-2:#0f2518;
+      --brand:#22c55e; --brand-600:#16a34a; --brand-700:#15803d; --accent:#a3e635;
+      --text:#eaf5ee; --muted:#badec6; --line:#24543b;
+      --focus: 0 0 0 4px #22c55e66, 0 0 0 8px #22c55e22;
+      --radius:18px; --shadow:0 20px 60px rgba(0,0,0,.35), 0 6px 24px rgba(0,0,0,.25); --shadow-soft:0 2px 10px rgba(0,0,0,.25);
+
+      --cursor-leaf: url('data:image/svg+xml;utf8,\
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">\
+        <path d="M26 6c-9 2-15 8-17 14-1.3 3.5-1 6.9 1.4 9.3 2.4 2.4 5.8 2.7 9.3 1.4 6-2.4 11.6-8 13.1-16 .1-.8-.6-1.5-1.4-1.3-1.7.3-4.4 1.1-7.1 2.5-2.7 1.5-5.3 3.4-7.2 5.7-.8 1-1.6 1.9-2.2 2.9.2-1.3.7-2.8 1.3-4.2 1.5-3.1 4-6.6 9.7-12 .6-.5.1-1.6-.7-1.5Z" fill="%23a3e635"/>\
+        <path d="M5 20c4.5-5.8 10.5-9.4 20-10.9" fill="none" stroke="%23052e16" stroke-width="2" stroke-linecap="round"/>\
+      </svg>') 2 2, auto;
+
+      --cursor-leaf-pointer: url('data:image/svg+xml;utf8,\
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36">\
+        <g transform="translate(4,2)">\
+          <path d="M26 6c-9 2-15 8-17 14-1.3 3.5-1 6.9 1.4 9.3 2.4 2.4 5.8 2.7 9.3 1.4 6-2.4 11.6-8 13.1-16 .1-.8-.6-1.5-1.4-1.3-1.7.3-4.4 1.1-7.1 2.5-2.7 1.5-5.3 3.4-7.2 5.7-.8 1-1.6 1.9-2.2 2.9.2-1.3.7-2.8 1.3-4.2 1.5-3.1 4-6.6 9.7-12 .6-.5.1-1.6-.7-1.5Z" fill="%2322c55e"/>\
+          <path d="M5 20c4.5-5.8 10.5-9.4 20-10.9" fill="none" stroke="%23052e16" stroke-width="2" stroke-linecap="round"/>\
+        </g>\
+      </svg>') 6 4, pointer;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% 10%, #134e4a 0%, transparent 55%),
+                  radial-gradient(900px 500px at 85% 90%, #166534 0%, transparent 50%),
+                  linear-gradient(180deg, #07100a, var(--bg));
+      overflow-x:hidden;
+      cursor: var(--cursor-leaf);
+    }
+    a, button, [role="button"], .ghost, .btn, select, input[type="url"], input[type="text"], input[type="number"]{ cursor: var(--cursor-leaf-pointer) !important; }
+    input, select { caret-color: var(--accent); }
+    ::selection{ background:#14532d; color:#eaf5ee; }
+
+    .pattern{
+      position:fixed; inset:0; pointer-events:none; opacity:.25; mix-blend:overlay;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%2322c55e"/><stop offset="100%" stop-color="%23a3e635"/></linearGradient></defs><g fill="none" stroke="url(%23g)" stroke-opacity="0.5"><path d="M0 240c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/><path d="M0 280c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/><path d="M0 200c80-60 160-60 240 0s160 60 240 0" transform="translate(-160 -80)"/></g><g fill="url(%23g)" fill-opacity="0.15"><circle cx="60" cy="70" r="2"/><circle cx="120" cy="220" r="2"/><circle cx="260" cy="140" r="2"/></g></svg>');
+      background-size:480px 480px; filter:saturate(1.1) contrast(1.1);
+    }
+
+    .shell{
+      min-height:100%;
+      display:grid; grid-template-rows: auto auto auto auto auto 1fr; gap:10px;
+      max-width:1200px; margin:0 auto;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: clamp(16px, 3.5vw, 28px) clamp(16px, 4vw, 40px);
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px}
+    .logo-mark{width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:conic-gradient(from 160deg, #22c55e, #a3e635, #14532d 70%); box-shadow: inset 0 0 22px #ffffff22, var(--shadow-soft)}
+    .brand svg{width:22px; height:22px; fill:#052e16}
+    .ghost{
+      padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:linear-gradient(180deg,#0e2318,#0b1b12);
+      color:#d7f3e2; text-decoration:none; font-weight:600;
+    }
+    .ghost:hover{border-color:#2e6a4b}
+
+    .greet{ padding: 0 clamp(16px, 4vw, 40px); }
+    .greet h1{ margin:2px 0 6px; font-size: clamp(24px, 4.2vw, 36px); line-height:1.15; }
+    .greet p{ margin:0; color:var(--muted) }
+
+    .source{
+      margin: 0 clamp(16px, 4vw, 40px);
+      display:grid; gap:10px;
+      border-radius:18px; border:1px solid var(--line);
+      background:linear-gradient(180deg, #163826cc, #0b2419cc);
+      box-shadow: var(--shadow-soft); overflow:hidden; padding:12px;
+    }
+    .row{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .src-input, .text, .num, .sel{
+      padding:10px 12px; border-radius:12px; border:1px solid var(--line);
+      background:linear-gradient(180deg,#0e2318,#0b1b12); color:#eaf5ee; outline:none;
+    }
+    .btn{
+      padding:10px 14px; border-radius:12px; border:1px solid var(--line);
+      background:linear-gradient(180deg,#0e2318,#0b1b12); color:#eaf5ee; font-weight:700;
+    }
+    .btn:hover{ border-color:#2e6a4b }
+
+    .controls{ padding: 0 clamp(16px, 4vw, 40px); display:grid; gap:12px; }
+    .yrs{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    label{ display:flex; gap:8px; align-items:center; color:#cfe9d8; font-weight:600; }
+
+    .crop-grid{
+      display:grid; gap:8px;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      margin-top:6px;
+    }
+    .chk{
+      display:flex; align-items:center; gap:8px; padding:8px 10px;
+      border-radius:12px; border:1px solid var(--line);
+      background:#0e2318; color:#eaf5ee; font-weight:600;
+    }
+    .chk input{ accent-color:#22c55e; }
+    .cap{ font-size:12px; color:#9fd6b5; margin-top:2px }
+
+    .panel{
+      margin: 0 clamp(16px, 4vw, 40px);
+      border-radius:18px; border:1px solid var(--line);
+      background:linear-gradient(180deg, #163826cc, #0b2419cc);
+      box-shadow: var(--shadow-soft); overflow:hidden;
+    }
+    .panel-h{ display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px dashed #29533c; }
+    .panel-h h2{ margin:0; font-size:18px; }
+    .chart-wrap{ padding:12px; min-height:220px; position:relative; }
+    svg.chart{ width:100%; height:auto; display:block; }
+    .tick{ font-size:12px; fill:#b9e5c9; }
+    .year{ font-size:13px; fill:#eaf5ee; }
+    .val{ font-size:12px; fill:#eaf5ee; }
+    .axisTitle{ font-size:12px; fill:#cfe9d8; }
+
+    .winners .table{ display:grid; gap:6px; padding:12px; }
+    .winners .rowx{ display:grid; grid-template-columns: 100px 1fr 160px; align-items:center; gap:10px; padding:8px 10px; border-radius:12px; background:linear-gradient(180deg,#0e2318,#0b1b12); border:1px solid var(--line); }
+    .winners .cell.year{ font-weight:700; }
+    .winners .cell.crop{ display:flex; align-items:center; gap:8px; }
+    .winners .cell.val{ text-align:right; color:#cfe9d8; }
+    .dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+
+    .toast{
+      position:fixed; right:16px; bottom:16px; padding:12px 14px; border-radius:14px;
+      background:#0d2217; border:1px solid #2a5a40; box-shadow:var(--shadow-soft); display:none; color:#eaf5ee;
+    }
+    .loading{
+      position:absolute; inset:0; display:grid; place-items:center; color:#cfe9d8; font-size:14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="pattern" aria-hidden="true"></div>
+
+  <main class="shell">
+    <!-- Header (merged: Back now points to homepage.html) -->
+    <header>
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" aria-label="Leaf logo">
+            <path d="M20.7 3.3c-7.3 1.1-12 5.8-14 10.8-1.1 2.8-.9 5.7 1.1 7.7 1.9 1.9 4.9 2.2 7.7 1.1 5-2 9.7-6.7 10.8-14 .1-.7-.5-1.3-1.2-1.1-1.4.3-3.6.9-5.8 2.1-2.2 1.2-4.3 2.8-5.9 4.8-.7.8-1.3 1.6-1.8 2.4.2-1.1.6-2.3 1.1-3.5 1.2-2.6 3.3-5.5 8-10 .5-.4.1-1.3-.6-1.2Z"/>
+          </svg>
+        </div>
+        <span>GREENSPHERE</span>
+      </div>
+      <div class="actions">
+        <a class="ghost" href="{{ url_for('home_page') }}" title="Back to Home">Back</a>
+      </div>
+    </header>
+
+    <!-- Title -->
+    <section class="greet">
+      <h1>Market Analysis</h1>
+      <p>Compare crops across <b>selected three years</b> (between 2019–2025). Choose up to <b>5 crops</b>.</p>
+    </section>
+
+    <!-- Source & API controls -->
+    <section class="source" aria-label="Data source">
+      <div class="row" style="gap:16px">
+        <label><input type="radio" name="mode" id="modeJson" checked> JSON URL</label>
+        <label><input type="radio" name="mode" id="modeApi"> Agmarknet API</label>
+      </div>
+
+      <!-- JSON mode -->
+      <div id="jsonControls" class="row">
+        <input id="srcInput" class="src-input" type="url" placeholder="Data URL, e.g. ./data/agripro-market.json">
+        <button id="reloadBtn" class="btn" type="button">Load</button>
+        <small style="color:#9fd6b5">Tip: add <code>?src=URL</code> to auto-load.</small>
+      </div>
+
+      <!-- API mode -->
+      <div id="apiControls" class="row" style="display:none; gap:10px">
+        <input id="apiKey" class="text" type="text" style="min-width:220px" placeholder="data.gov.in API Key" value="YOUR_DATA_GOV_IN_API_KEY">
+        <input id="apiState" class="text" type="text" placeholder="State (optional)">
+        <input id="apiMarket" class="text" type="text" placeholder="Market / Mandi (optional)">
+        <button id="discoverBtn" class="btn" type="button" title="Fetch full crop list from API">Discover Crops</button>
+        <button id="apiLoadBtn" class="btn" type="button">Fetch Selected</button>
+        <small style="color:#9fd6b5">Source: Agmarknet (resource <code>9ef84268-d588-465a-a308-a864a43d0070</code>)</small>
+      </div>
+    </section>
+
+    <!-- Year selectors (2019–2025) -->
+    <section class="controls" aria-label="Year selection">
+      <div class="yrs">
+        <label>Year A
+          <select id="yearA" class="sel" aria-label="Select Year A"></select>
+        </label>
+        <label>Year B
+          <select id="yearB" class="sel" aria-label="Select Year B"></select>
+        </label>
+        <label>Year C
+          <select id="yearC" class="sel" aria-label="Select Year C"></select>
+        </label>
+      </div>
+      <div class="cap">Years available: 2019 → 2025</div>
+    </section>
+
+    <!-- Crop multi-select (checkboxes; max 5) -->
+    <section class="controls" aria-label="Crops">
+      <label style="margin-bottom:4px">Crops (choose up to 5)</label>
+      <div id="cropBox" class="crop-grid"></div>
+      <div class="cap" id="cropCap">0 of 5 selected</div>
+    </section>
+
+    <!-- Chart -->
+    <section class="panel" role="figure" aria-label="Grouped bar chart">
+      <header class="panel-h"><h2>Comparison (<span id="unitLabel">—</span>)</h2></header>
+      <div class="chart-wrap">
+        <div id="loading" class="loading" hidden>Loading data…</div>
+        <svg id="chart" class="chart" viewBox="0 0 980 360" role="img" aria-label="Bar chart"></svg>
+      </div>
+    </section>
+
+    <!-- Winners -->
+    <section class="panel winners" aria-label="Best crops per year">
+      <header class="panel-h"><h2>Best by Year</h2></header>
+      <div id="winners" class="table"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const YEAR_MIN = 2019, YEAR_MAX = 2025;
+    const DEFAULT_SRC = './data/agripro-market.json';
+    const urlParamSrc = new URLSearchParams(location.search).get('src');
+    const DATA_SRC = urlParamSrc || DEFAULT_SRC;
+
+    const OGD_BASE = 'https://api.data.gov.in/resource/';
+    const RESOURCE_ID = '9ef84268-d588-465a-a308-a864a43d0070';
+
+    const brandColors = ["#22c55e", "#a3e635", "#16a34a", "#86efac", "#34d399", "#10b981"];
+    const hashCode = s => { let h=0; for(let i=0;i<s.length;i++){ h=(h<<5)-h+s.charCodeAt(i); h|=0; } return h; };
+    const colorFor = text => brandColors[Math.abs(hashCode(text)) % brandColors.length];
+
+    const selA = document.getElementById('yearA');
+    const selB = document.getElementById('yearB');
+    const selC = document.getElementById('yearC');
+    const cropBox = document.getElementById('cropBox');
+    const cropCap = document.getElementById('cropCap');
+
+    const winnersEl = document.getElementById('winners');
+    const unitLabel = document.getElementById('unitLabel');
+    const svg = document.getElementById('chart');
+    const toast = document.getElementById('toast');
+    const loading = document.getElementById('loading');
+
+    const modeJson = document.getElementById('modeJson');
+    const modeApi = document.getElementById('modeApi');
+    const jsonControls = document.getElementById('jsonControls');
+    const apiControls = document.getElementById('apiControls');
+
+    const srcInput = document.getElementById('srcInput');
+    const reloadBtn = document.getElementById('reloadBtn');
+
+    const apiKey = document.getElementById('apiKey');
+    theState = document.getElementById('apiState');
+    const apiState = document.getElementById('apiState');
+    const apiMarket = document.getElementById('apiMarket');
+    const discoverBtn = document.getElementById('discoverBtn');
+    const apiLoadBtn = document.getElementById('apiLoadBtn');
+
+    const state = {
+      mode: 'json',
+      valueUnit: '—',
+      years: [],
+      data: {},
+      allCrops: [],
+      selectedCrops: new Set(),
+    };
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(()=> toast.style.display = 'none', 2200);
+    }
+    function setLoading(v){ loading.hidden = !v; }
+    function options(vals){ return vals.map(v=>`<option value="${v}">${v}</option>`).join(''); }
+    function years(min, max){ const a=[]; for(let y=min;y<=max;y++) a.push(y); return a; }
+
+    function svgEl(tag, attrs={}, text){
+      const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for(const k in attrs) n.setAttribute(k, attrs[k]);
+      if(text!=null) n.textContent = text;
+      return n;
+    }
+
+    function initYearSelectors(){
+      state.years = years(YEAR_MIN, YEAR_MAX);
+      selA.innerHTML = options(state.years);
+      selB.innerHTML = options(state.years);
+      selC.innerHTML = options(state.years);
+      selA.value = String(YEAR_MAX - 2);
+      selB.value = String(YEAR_MAX - 1);
+      selC.value = String(YEAR_MAX);
+    }
+
+    function renderCropChecks(list){
+      cropBox.innerHTML = '';
+      const chosen = state.selectedCrops;
+      list.forEach(name=>{
+        const wrap = document.createElement('label');
+        wrap.className = 'chk';
+        const inp = document.createElement('input');
+        inp.type = 'checkbox';
+        inp.value = name;
+        inp.checked = chosen.has(name);
+        inp.addEventListener('change',(e)=>{
+          if (e.target.checked){
+            if (chosen.size >= 5){ e.target.checked=false; showToast('You can select up to 5 crops'); return; }
+            chosen.add(name);
+          } else { chosen.delete(name); }
+          cropCap.textContent = `${chosen.size} of 5 selected`;
+          renderAll();
+        });
+        const dot = document.createElement('span'); dot.className='dot'; dot.style.background=colorFor(name);
+        const txt = document.createElement('span'); txt.textContent=name;
+        wrap.appendChild(inp); wrap.appendChild(dot); wrap.appendChild(txt);
+        cropBox.appendChild(wrap);
+      });
+      cropCap.textContent = `${state.selectedCrops.size} of 5 selected`;
+    }
+
+    async function loadDataFromUrl(src){
+      setLoading(true);
+      try{
+        const res = await fetch(src, { cache:'no-store' });
+        if(!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if(!json || typeof json !== 'object' || !json.data) throw new Error('Invalid JSON schema');
+
+        state.valueUnit = json.valueUnit || 'Value';
+        unitLabel.textContent = state.valueUnit;
+        state.data = json.data;
+
+        const crops = Array.from(new Set(Object.values(state.data).flatMap(o => Object.keys(o)))).sort();
+        state.allCrops = crops;
+        if (state.selectedCrops.size === 0){ state.selectedCrops = new Set(crops.slice(0,5)); }
+        renderCropChecks(state.allCrops);
+        renderAll();
+        showToast('Data loaded');
+      }catch(e){
+        console.error(e);
+        showToast('Load failed — using sample data');
+        useSampleFallback();
+      }finally{ setLoading(false); }
+    }
+
+    function useSampleFallback(){
+      state.valueUnit = 'Avg price (₹/kg)';
+      unitLabel.textContent = state.valueUnit;
+      state.data = {
+        2019: { Rice: 16.2, Wheat: 15.3, Maize: 12.2, Cotton: 10.6, Soybean: 13.4, Sugarcane: 3.1 },
+        2020: { Rice: 17.1, Wheat: 16.2, Maize: 12.5, Cotton: 10.4, Soybean: 14.1, Sugarcane: 3.2 },
+        2021: { Rice: 18.0, Wheat: 15.9, Maize: 12.8, Cotton: 11.0, Soybean: 14.7, Sugarcane: 3.3 },
+        2022: { Rice: 18.7, Wheat: 16.6, Maize: 13.4, Cotton: 11.2, Soybean: 14.9, Sugarcane: 3.4 },
+        2023: { Rice: 19.5, Wheat: 15.6, Maize: 12.9, Cotton: 12.4, Soybean: 16.1, Sugarcane: 3.5 },
+        2024: { Rice: 18.9, Wheat: 17.2, Maize: 14.3, Cotton: 10.8, Soybean: 15.4, Sugarcane: 3.7 },
+        2025: { Rice: 20.2, Wheat: 16.1, Maize: 15.0, Cotton: 12.9, Soybean: 16.6, Sugarcane: 3.8 },
+      };
+      state.allCrops = Array.from(new Set(Object.values(state.data).flatMap(o => Object.keys(o)))).sort();
+      if (state.selectedCrops.size === 0){ state.selectedCrops = new Set(state.allCrops.slice(0,5)); }
+      renderCropChecks(state.allCrops);
+      renderAll();
+    }
+
+    const SAMPLE_DAYS = [5, 15, 25];
+    function pick(r, keys){ for(const k of keys){ if (r[k] != null && r[k] !== '') return r[k]; } return null; }
+
+    async function fetchDay({apikey, commodity, stateName, market, y, m, d}){
+      const dateStr = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const u = new URL(`${OGD_BASE}${RESOURCE_ID}`);
+      u.searchParams.set('api-key', apikey);
+      u.searchParams.set('format', 'json');
+      u.searchParams.set('limit', '10000');
+      if (commodity) u.searchParams.set('filters[commodity]', commodity);
+      if (stateName) u.searchParams.set('filters[state]', stateName);
+      if (market) u.searchParams.set('filters[market]', market);
+      u.searchParams.set('filters[arrival_date]', dateStr);
+      const r = await fetch(u.toString(), { cache:'no-store' });
+      if (!r.ok) return [];
+      const { records=[] } = await r.json();
+      return records;
+    }
+
+    async function discoverCropsFromApi(apikey, stateName, market){
+      const found = new Set();
+      const monthsToSample = [1, 6, 12];
+      for (let y = YEAR_MIN; y <= YEAR_MAX; y++){
+        for (const m of monthsToSample){
+          for (const d of SAMPLE_DAYS){
+            try{
+              const rows = await fetchDay({apikey, commodity:'', stateName, market, y, m, d});
+              for (const r of rows){
+                const c = pick(r, ['commodity', 'Commodity', 'COMMODITY']);
+                if (c) found.add(String(c).trim());
+              }
+            }catch(e){}
+          }
+        }
+      }
+      return Array.from(found).sort();
+    }
+
+    async function loadApiAverages({apikey, crops, stateName, market, years}){
+      const buckets = {};
+      for (const y of years){
+        for (const crop of crops){
+          for (let m=1; m<=12; m++){
+            for (const d of SAMPLE_DAYS){
+              try{
+                const rows = await fetchDay({apikey, commodity:crop, stateName, market, y, m, d});
+                for (const r of rows){
+                  const price = Number(pick(r, ['modal_price','modal','Modal_Price','price']) || 0);
+                  if (!price || !isFinite(price)) continue;
+                  (buckets[y] ??= {}); (buckets[y][crop] ??= []).push(price);
+                }
+              }catch(e){}
+            }
+          }
+        }
+      }
+      const shaped = {};
+      for (const [y, map] of Object.entries(buckets)){
+        shaped[y] = {};
+        for (const [crop, arr] of Object.entries(map)){
+          shaped[y][crop] = Math.round(arr.reduce((a,b)=>a+b,0)/arr.length);
+        }
+      }
+      return { valueUnit:'Avg price (₹/quintal)', data: shaped };
+    }
+
+    function composeRows(){
+      const years = [selA.value, selB.value, selC.value].map(String);
+      const selected = Array.from(state.selectedCrops);
+      return years.map(yr => {
+        const row = state.data[yr] || {};
+        const entries = selected.map(c => ({ crop: c, value: Number(row[c] ?? 0) }));
+        const best = entries.reduce((a,b)=> (b.value > a.value ? b : a), { crop:'', value:-Infinity });
+        return { year: yr, entries, bestCrop: best.crop, bestValue: best.value };
+      });
+    }
+    function maxValueOf(rows){
+      const vals = rows.flatMap(r => r.entries.map(e => e.value));
+      return Math.max(1, ...vals);
+    }
+
+    function renderChart(rows, maxValue){
+      const width = 980, height = 360;
+      const padding = { top:22, right:18, bottom:48, left:52 };
+      const innerW = width - padding.left - padding.right;
+      const innerH = height - padding.top - padding.bottom;
+
+      while(svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+      const g = svg.appendChild(svgEl('g', { transform: `translate(${padding.left},${padding.top})` }));
+
+      const ticks = 4;
+      const tickVals = Array.from({length:ticks+1}, (_,i)=>(maxValue/ticks)*i);
+      tickVals.forEach(t=>{
+        const y = innerH * (1 - t/maxValue);
+        g.appendChild(svgEl('line', { x1:0, x2:innerW, y1:y, y2:y, stroke:'#24543b', 'stroke-dasharray':'2 4' }));
+        g.appendChild(svgEl('text', { x:-12, y, 'text-anchor':'end', 'alignment-baseline':'middle', class:'tick' }, t.toFixed(0)));
+      });
+
+      const crops = Array.from(new Set(rows.flatMap(r => r.entries.map(e=>e.crop))));
+      const barGap = 6;
+      const groupGap = 28;
+      const groupWidth = (innerW - groupGap*(rows.length-1)) / rows.length;
+      const barWidth = (groupWidth - barGap*(crops.length-1)) / crops.length;
+
+      rows.forEach((row, idx) => {
+        const groupX = idx * (groupWidth + groupGap);
+        const grp = g.appendChild(svgEl('g', { transform:`translate(${groupX},0)` }));
+
+        row.entries.forEach((e, i) => {
+          const y = innerH * (1 - (e.value/maxValue));
+          const h = innerH - y;
+          const x = i * (barWidth + barGap);
+          const isBest = row.bestCrop === e.crop && e.value === row.bestValue;
+
+          grp.appendChild(svgEl('rect', {
+            x, y, width: Math.max(0,barWidth), height: Math.max(0,h), rx:6,
+            fill: colorFor(e.crop), opacity: isBest ? 1 : 0.9
+          }));
+          if(isBest){
+            grp.appendChild(svgEl('rect', {
+              x: x-1.5, y: y-1.5, width: barWidth+3, height: h+3, rx:7.5,
+              fill:'none', stroke:'#eafff2', 'stroke-width':1.5
+            }));
+          }
+          grp.appendChild(svgEl('text', { x: x+barWidth/2, y: y-6, 'text-anchor':'middle', class:'val' }, isFinite(e.value) ? e.value.toFixed(1) : '–'));
+        });
+
+        grp.appendChild(svgEl('text', { x: groupWidth/2, y: innerH+18, 'text-anchor':'middle', class:'year' }, row.year));
+      });
+
+      g.appendChild(svgEl('text', { x:-4, y:-6, class:'axisTitle' }, state.valueUnit));
+    }
+
+    function renderWinners(rows){
+      winnersEl.innerHTML = '';
+      rows.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'rowx';
+
+        const y = document.createElement('div');
+        y.className = 'cell year';
+        y.textContent = r.year;
+
+        const c = document.createElement('div');
+        c.className = 'cell crop';
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.background = colorFor(r.bestCrop || '-');
+        c.appendChild(dot);
+        c.appendChild(document.createTextNode(' ' + (r.bestCrop || '–')));
+
+        const v = document.createElement('div');
+        v.className = 'cell val';
+        v.innerHTML = (isFinite(r.bestValue) ? r.bestValue.toFixed(1) : '–') + ` <small>${state.valueUnit}</small>`;
+
+        row.appendChild(y); row.appendChild(c); row.appendChild(v);
+        winnersEl.appendChild(row);
+      });
+    }
+
+    function renderAll(){
+      const rows = composeRows();
+      const max = maxValueOf(rows);
+      renderChart(rows, max);
+      renderWinners(rows);
+    }
+
+    function applyModeUI(){
+      if (state.mode === 'json'){ jsonControls.style.display = 'flex'; apiControls.style.display = 'none'; }
+      else { jsonControls.style.display = 'none'; apiControls.style.display = 'flex'; }
+    }
+    modeJson.addEventListener('change', ()=>{ if(modeJson.checked){ state.mode='json'; applyModeUI(); } });
+    modeApi.addEventListener('change', ()=>{ if(modeApi.checked){ state.mode='api'; applyModeUI(); } });
+
+    selA.addEventListener('change', renderAll);
+    selB.addEventListener('change', renderAll);
+    selC.addEventListener('change', renderAll);
+
+    srcInput.value = DATA_SRC;
+    reloadBtn.addEventListener('click', ()=> loadDataFromUrl(srcInput.value.trim() || DEFAULT_SRC));
+
+    discoverBtn.addEventListener('click', async ()=>{
+      const key = apiKey.value.trim();
+      if (!key || key==='YOUR_DATA_GOV_IN_API_KEY') return showToast('Enter a valid data.gov.in API key');
+      setLoading(true);
+      try{
+        const list = await discoverCropsFromApi(key, apiState.value.trim(), apiMarket.value.trim());
+        if (!list.length) { showToast('No crops found for filters'); return; }
+        state.allCrops = list;
+        state.selectedCrops = new Set(list.slice(0,5));
+        renderCropChecks(list);
+        showToast(`Found ${list.length} crops`);
+      }catch(e){ console.error(e); showToast('Discovery failed'); }
+      finally{ setLoading(false); }
+    });
+
+    apiLoadBtn.addEventListener('click', async ()=>{
+      const key = apiKey.value.trim();
+      if (!key || key==='YOUR_DATA_GOV_IN_API_KEY') return showToast('Enter a valid data.gov.in API key');
+      if (state.selectedCrops.size === 0) return showToast('Select at least one crop');
+      const years = [Number(selA.value), Number(selB.value), Number(selC.value)];
+      setLoading(true);
+      try{
+        const out = await loadApiAverages({
+          apikey: key,
+          crops: Array.from(state.selectedCrops),
+          stateName: apiState.value.trim(),
+          market: apiMarket.value.trim(),
+          years
+        });
+        state.valueUnit = out.valueUnit;
+        unitLabel.textContent = state.valueUnit;
+        years.forEach(y => { state.data[y] = out.data[y] || {}; });
+        renderAll();
+        showToast('API data loaded');
+      }catch(e){ console.error(e); showToast('API fetch failed'); }
+      finally{ setLoading(false); }
+    });
+
+    function handleFirstTab(e){
+      if(e.key === 'Tab'){
+        document.body.classList.add('user-is-tabbing');
+        window.removeEventListener('keydown', handleFirstTab);
+      }
+    }
+    window.addEventListener('keydown', handleFirstTab);
+
+    initYearSelectors();
+    loadDataFromUrl(DATA_SRC);
+  </script>
+</body>
+</html>
